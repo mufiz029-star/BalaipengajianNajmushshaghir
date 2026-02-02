@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Balai Pengajian Najmushshaghir</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    /* --- CSS SECTION --- */
+    :root {
+      --primary: #064e3b;
+      --secondary: #d4af37;
+      --dark: #042f24;
+      --light: #f9fafb;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background: var(--light); color: #333; overflow-x: hidden; }
+
+    /* Navbar */
+    .navbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 5%; background: white; position: sticky; top: 0; z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .logo-img { height: 35px; width: auto; } /* Logo mengecil sesuai revisi */
+    .logo-text { font-family: 'Merriweather', serif; font-weight: bold; margin-left: 8px; font-size: 0.95rem; }
+    .highlight { color: var(--secondary); }
+    .nav-links { list-style: none; display: flex; gap: 20px; align-items: center; }
+    .nav-links a { text-decoration: none; color: #333; font-weight: 500; font-size: 0.9rem; }
+    .btn-donate { background: var(--primary); color: white !important; padding: 7px 18px; border-radius: 20px; }
+
+    /* Hero Slider */
+    .hero-slider { position: relative; height: 90vh; background: #000; overflow: hidden; }
+    .slide {
+      position: absolute; width: 100%; height: 100%;
+      background-size: cover; background-repeat: no-repeat;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 1.2s ease-in-out;
+    }
+    .slide.active { opacity: 1; }
+
+    /* POSISI FOTO REVISI */
+    .slide:nth-child(1) { background-position: center 65% !important; }
+    .slide:nth-child(2) { background-position: center 70% !important; }
+    .slide:nth-child(3) { background-position: center 65% !important; }
+
+    .glass-box {
+      background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(10px);
+      padding: 40px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.2);
+      text-align: center; color: white; width: 90%; max-width: 650px;
+    }
+    .glass-box h1 { font-family: 'Merriweather', serif; font-size: 2.3rem; line-height: 1.1; margin-bottom: 15px; text-transform: uppercase; }
+    .social-hero { display: flex; justify-content: center; gap: 20px; margin-top: 15px; font-size: 1.5rem; }
+    .social-hero a { color: var(--secondary); transition: 0.3s; }
+    .social-hero a:hover { transform: scale(1.2); }
+
+    /* Content & Cards */
+    .content-section { padding: 80px 10%; text-align: center; }
+    .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
+    .card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+    .highlight-card { border-top: 5px solid var(--secondary); background: #fffdf5; }
+
+    /* Contact & Social Buttons */
+    .contact-section { padding: 80px 10%; background: #fff; text-align: center; }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 30px; }
+    .social-btn { 
+      text-decoration: none; color: white; padding: 15px; border-radius: 12px; 
+      display: block; font-weight: bold; margin-bottom: 10px; transition: 0.3s;
+    }
+    .ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .tt { background: #000; }
+    .social-btn:hover { transform: translateY(-5px); }
+
+    /* Arrows */
+    .prev, .next { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.1); border: none; color: white; padding: 20px; cursor: pointer; z-index: 100; border-radius: 50%; }
+    .next { right: 20px; } .prev { left: 20px; }
+
+    @media (max-width: 768px) {
+      .logo-text { display: none; }
+      .glass-box h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <img src="https://i.ibb.co.com/zWZPwzNt/logo.png" alt="Logo" class="logo-img">
+      <span class="logo-text">BALAI <span class="highlight">NAJMUSHSHAGHIR</span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Beranda</a></li>
+      <li><a href="#jadwal">Jadwal</a></li>
+      <li><a href="#kontak">Hubungi Kami</a></li>
+      <li><a href="#donasi" class="btn-donate">Donasi</a></li>
+    </ul>
+  </nav>
+
+  <section id="home" class="hero-slider">
+    <div class="slider-container">
+      <div class="slide active" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://i.ibb.co.com/LVBpJRx/Whats-App-Image-2026-02-02-at-20-45-33.jpg');">
+        <div class="hero-content">
+          <div class="glass-box" data-aos="zoom-in">
+            <h1>BALAI PENGAJIAN <br><span class="highlight">NAJMUSHSHAGHIR</span></h1>
+            <p>Membangun Generasi Qur'ani, Menerangi Masa Depan</p>
+            <div class="social-hero">
+              <a href="https://www.instagram.com/bp_najmusshaghir?igsh=dmV4Y2FzMjdsb2xq" target="_blank"><i class="fab fa-instagram"></i></a>
+              <a href="https://www.tiktok.com/@najmushshaghir?is_from_webapp=1&sender_device=pc" target="_blank"><i class="fab fa-tiktok"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://i.ibb.co.com/pr423hGh/Whats-App-Image-2026-02-02-at-20-45-36.jpg');">
+        <div class="hero-content">
+          <div class="glass-box">
+            <h1>ADAB & ILMU</h1>
+            <p>Membentuk karakter santri yang berakhlak mulia.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://i.ibb.co.com/LzdMJyyD/Whats-App-Image-2026-02-02-at-20-45-35-1.jpg');">
+        <div class="hero-content">
+          <div class="glass-box">
+            <h1>LINGKUNGAN BERKAH</h1>
+            <p>Tempat ternyaman untuk menghafal Al-Qur'an.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="prev" onclick="changeSlide(-1)">❮</button>
+    <button class="next" onclick="changeSlide(1)">❯</button>
+  </section>
+
+  <section id="jadwal" class="content-section">
+    <h2 data-aos="fade-up">Jadwal Kajian</h2>
+    <div class="grid-container">
+      <div class="card" data-aos="fade-up">
+        <h3>Kajian Fiqh</h3>
+        <p>Senin | 19:30 WIB</p>
+      </div>
+      <div class="card highlight-card" data-aos="fade-up">
+        <h3>Tahsin Qur'an</h3>
+        <p>Rabu | 16:30 WIB</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontak" class="contact-section">
+    <h2 data-aos="fade-up">Lokasi & Sosial Media</h2>
+    <div class="contact-grid">
+      <div class="social-buttons">
+        <a href="https://www.instagram.com/bp_najmusshaghir?igsh=dmV4Y2FzMjdsb2xq" target="_blank" class="social-btn ig"><i class="fab fa-instagram"></i> Instagram Official</a>
+        <a href="https://www.tiktok.com/@najmushshaghir?is_from_webapp=1&sender_device=pc" target="_blank" class="social-btn tt"><i class="fab fa-tiktok"></i> TikTok Official</a>
+      </div>
+      <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3969.894336214555!2d97.2505614749866!3d5.008814738466649!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3049794039514727%3A0x8d3af784fcc98622!2sBalai%20Pengajian%20Najmushshaghir!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" width="100%" height="300" style="border:0; border-radius:15px;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer style="text-align:center; padding:30px; background:#042f24; color:white;">
+    <p>© 2026 Balai Pengajian Najmushshaghir</p>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showSlide(n) {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (n + slides.length) % slides.length;
+      slides[currentSlide].classList.add('active');
+    }
+
+    function changeSlide(n) { showSlide(currentSlide + n); }
+
+    // Auto Slide
+    setInterval(() => { changeSlide(1); }, 6000);
+  </script>
+</body>
+</html>
